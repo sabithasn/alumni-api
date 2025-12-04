@@ -1,0 +1,45 @@
+### Login existing user
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "abhiabhishekmoudgalya14@gmail.com"
+}
+
+### Register new user
+POST http://localhost:3000/api/users/register
+Content-Type: application/json
+
+{
+  "email": "newuser@example.com",
+  "full_name": "New Alumni",
+  "dob": "1990-05-12",
+  "campus_id": "MY",
+  "degree_level": "PG",
+  "degree_id": "MYPGCHE",
+  "degree_name": "M Sc Chemistry",
+  "roll_number": "CS1234",
+  "graduation_year": 2012
+}
+
+### Fetch campuses (from degree_catalog)
+GET http://localhost:3000/api/campuses
+
+### Fetch degree levels for a campus (from degree_catalog)
+GET http://localhost:3000/api/campuses/MY/degree-levels
+
+### Fetch degrees for a campus + level (from degree_catalog)
+GET http://localhost:3000/api/campuses/MY/degrees?level=PG
+### Update degree for existing alumni
+PUT http://localhost:3000/api/users/degree
+Content-Type: application/json
+
+{
+  "alumni_id": "b424c67d-dd9b-46d4-8340-c8d578779c36",
+  "campus_id": "MY",
+  "degree_level": "PG",
+  "degree_id": "MYPGMCA",
+  "degree_name": "MCA",
+  "roll_number": "CS5678",
+  "graduation_year": 2014
+}
